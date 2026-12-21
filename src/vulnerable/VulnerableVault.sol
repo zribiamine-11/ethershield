@@ -17,7 +17,7 @@ contract VulnerableVault {
         // BUG: sends ETH BEFORE updating the balance.
         // This allows a malicious contract to call withdraw() again
         // during the external call, before balances[msg.sender] is reset.
-        (bool success, ) = msg.sender.call{value: amount}("");
+        (bool success,) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
 
         balances[msg.sender] = 0; // updated too late

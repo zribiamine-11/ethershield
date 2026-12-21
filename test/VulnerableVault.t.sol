@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.20;
 
@@ -9,7 +8,6 @@ import {VulnerableVaultFixed} from "../src/fixed/VulnerableVaultFixed.sol";
 import {AttackerVulnerableVault} from "./AttackerVulnerableVault.sol";
 
 contract VulnerableVaultTest is Test {
-
     address victim = makeAddr("victim");
 
     // ==========================================
@@ -17,7 +15,6 @@ contract VulnerableVaultTest is Test {
     // ==========================================
 
     function test_Reentrancy_ExploitsVulnerableVault() public {
-
         // 1. Deploy vulnerable contract
         VulnerableVault vault = new VulnerableVault();
 
@@ -30,8 +27,7 @@ contract VulnerableVaultTest is Test {
         assertEq(vault.vaultBalance(), 5 ether);
 
         // 3. Deploy attacker
-        AttackerVulnerableVault attacker =
-            new AttackerVulnerableVault(address(vault));
+        AttackerVulnerableVault attacker = new AttackerVulnerableVault(address(vault));
 
         // 4. Give attacker 1 ETH
         vm.deal(address(this), 1 ether);
@@ -48,7 +44,6 @@ contract VulnerableVaultTest is Test {
 
         // Attacker's recorded balance is reset to zero
         assertEq(vault.balances(address(attacker)), 0);
-
     }
 
     // ==========================================
@@ -56,7 +51,6 @@ contract VulnerableVaultTest is Test {
     // ==========================================
 
     function test_Reentrancy_FixedVaultBlocksAttack() public {
-
         // 1. Deploy fixed contract
         VulnerableVaultFixed vault = new VulnerableVaultFixed();
 
@@ -69,19 +63,13 @@ contract VulnerableVaultTest is Test {
         assertEq(vault.vaultBalance(), 5 ether);
 
         // 3. Deploy the SAME attacker
-        AttackerVulnerableVault attacker =
-            new AttackerVulnerableVault(address(vault));
+        AttackerVulnerableVault attacker = new AttackerVulnerableVault(address(vault));
 
         // 4. Give attacker 1 ETH
         vm.deal(address(this), 1 ether);
 
         // 5. Attack must revert
-        vm.expectRevert(
-            abi.encodeWithSignature(
-                "Error(string)",
-                "Transfer failed"
-            )
-        );
+        vm.expectRevert(abi.encodeWithSignature("Error(string)", "Transfer failed"));
 
         attacker.attack{value: 1 ether}();
 
@@ -96,6 +84,5 @@ contract VulnerableVaultTest is Test {
 
         // Attacker's deposit was reverted too
         assertEq(vault.balances(address(attacker)), 0);
-
     }
 }
