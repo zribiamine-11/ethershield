@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.20;
 
 contract VulnerableRefund {
     address[] public participants;
@@ -19,7 +19,7 @@ contract VulnerableRefund {
             address participant = participants[i];
             uint256 amount = deposits[participant];
             deposits[participant] = 0;
-            (bool success, ) = participant.call{value: amount}("");
+            (bool success,) = participant.call{value: amount}("");
             require(success, "Refund failed"); // blocks the whole loop
         }
     }

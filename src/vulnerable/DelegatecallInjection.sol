@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.20;
 
 contract DelegatecallInjection {
     address public owner;
@@ -13,7 +13,7 @@ contract DelegatecallInjection {
     // The called contract executes in THIS contract's storage context,
     // meaning it can overwrite `owner` or `value` directly.
     function execute(address target, bytes calldata data) external {
-        (bool success, ) = target.delegatecall(data);
+        (bool success,) = target.delegatecall(data);
         require(success, "Delegatecall failed");
     }
 }

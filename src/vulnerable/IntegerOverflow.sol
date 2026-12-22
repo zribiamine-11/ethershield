@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.20;
 
 contract IntegerOverflow {
     mapping(address => uint256) public balances;
@@ -14,7 +14,7 @@ contract IntegerOverflow {
     function withdraw(uint256 amount) external {
         unchecked {
             balances[msg.sender] -= amount; // can underflow to a huge number
-                                             // if amount > balance
+            // if amount > balance
         }
         payable(msg.sender).transfer(amount);
     }
