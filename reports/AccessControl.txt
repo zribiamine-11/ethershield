@@ -1,0 +1,30 @@
+
+Detector: arbitrary-send-eth
+VulnerableAccessControl.withdrawAll() (src/vulnerable/AccessControl.sol#23-25) sends eth to arbitrary user
+	Dangerous calls:
+	- address(msg.sender).transfer(address(this).balance) (src/vulnerable/AccessControl.sol#24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: missing-zero-check
+VulnerableAccessControl.setOwner(address).newOwner (src/vulnerable/AccessControl.sol#13) lacks a zero-check on :
+		- owner = newOwner (src/vulnerable/AccessControl.sol#14)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: solc-version
+Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (src/vulnerable/AccessControl.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: naming-convention
+Parameter VulnerableAccessControl.setPaused(bool)._paused (src/vulnerable/AccessControl.sol#18) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+src/vulnerable/AccessControl.sol analyzed (1 contracts with 102 detectors), 4 result(s) found
+INFO:Slither:reports/AccessControl.json exists already, the overwrite is prevented
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kali/ethershield)
+'forge config --json' running
+'forge build --build-info --deny never src/vulnerable/AccessControl.sol' running (wd: /home/kali/ethershield)

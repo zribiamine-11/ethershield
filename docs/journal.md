@@ -17,3 +17,29 @@
 - Problem: git push hung with no prompt after GitHub token expired
 - Fixed: regenerated Personal Access Token, cleared old credentials, push now works
 - Next: write attacker contracts and Forge tests to exploit Access Control first, then the others
+## 2026-12-21 — Nermin
+- Confirmed the reentrancy bug in VulnerableVault.sol: withdraw() sends ETH
+  (call) before resetting balances[msg.sender] to 0, breaking
+  Checks-Effects-Interactions and allowing repeated withdrawals via receive()
+- Wrote AttackerVulnerableVault.sol: deposits ETH, triggers withdraw(),
+  re-enters via receive() while the vault still holds funds
+- Wrote VulnerableVault.t.sol with two tests:
+  - test_Reentrancy_ExploitsVulnerableVault(): proves the attack drains the vault
+  - test_Reentrancy_FixedVaultBlocksAttack(): proves the fix blocks it
+- Wrote the fix VulnerableVaultFixed.sol: moved balances[msg.sender] = 0
+  before the external call (Checks-Effects-Interactions)
+- Ran Slither before/after: reentrancy-eth finding disappears after the fix
+  (reports/VulnerableVault.txt vs reports/VulnerableVaultFixed.txt)
+- Fixed Solidity formatting (forge fmt) across the whole project to pass CI
+- All 4 tests pass (forge test)
+- Next: Access Control vulnerability
+## 2026-12-22 — Nermin
+- Analyzed AccessControl.sol and identified 3 vulnerabilities: unauthorized ownership transfer, unauthorized pause control, and unauthorized fund withdrawal.
+- Created AccessControlFixed.sol with `onlyOwner`, zero-address validation, pause protection, and reentrancy protection.
+- Created AttackerAccessControl.sol to demonstrate the 3 attacks.
+- Created AccessControl.t.sol with 6 tests (3 attacks + 3 security checks).
+- Ran `forge build`: compilation successful.
+- Ran `forge test --match-path test/AccessControl.t.sol -vv`: all 6 tests passed.
+- Used `-vvvv` to observe ownership takeover and unauthorized withdrawal of 5 ETH.
+- Ran Slither on AccessControl.sol: 4 findings detected (arbitrary-send-eth, missing-zero-check, solc-version, naming-convention).
+- Next: audit AccessControlFixed.sol and generate audit reports.
