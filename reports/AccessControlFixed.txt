@@ -1,0 +1,33 @@
+
+Detector: reentrancy-eth
+Reentrancy in AccessControlFixed.withdrawAll() (src/fixed/AccessControlFixed.sol#47-58):
+	External calls:
+	- (success,None) = address(owner).call{value: amount}() (src/fixed/AccessControlFixed.sol#54)
+	State variables written after the call(s):
+	- locked = false (src/fixed/AccessControlFixed.sol#57)
+	AccessControlFixed.locked (src/fixed/AccessControlFixed.sol#8) can be used in cross function reentrancies:
+	- AccessControlFixed.withdrawAll() (src/fixed/AccessControlFixed.sol#47-58)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+
+Detector: solc-version
+Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (src/fixed/AccessControlFixed.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in AccessControlFixed.withdrawAll() (src/fixed/AccessControlFixed.sol#47-58):
+	- (success,None) = address(owner).call{value: amount}() (src/fixed/AccessControlFixed.sol#54)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: naming-convention
+Parameter AccessControlFixed.setPaused(bool)._paused (src/fixed/AccessControlFixed.sol#41) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+src/fixed/AccessControlFixed.sol analyzed (1 contracts with 102 detectors), 4 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kali/ethershield)
+'forge config --json' running
+'forge build --build-info --deny never src/fixed/AccessControlFixed.sol' running (wd: /home/kali/ethershield)
