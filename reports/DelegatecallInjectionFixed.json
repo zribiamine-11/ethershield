@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "0.8.20",
+            "source_mapping": {
+              "start": 32,
+              "length": 23,
+              "filename_relative": "src/fixed/DelegatecallInjectionFixed.sol",
+              "filename_absolute": "/home/kali/ethershield/src/fixed/DelegatecallInjectionFixed.sol",
+              "filename_short": "src/fixed/DelegatecallInjectionFixed.sol",
+              "is_dependency": false,
+              "lines": [
+                2
+              ],
+              "starting_column": 1,
+              "ending_column": 24
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "0.8",
+                ".20"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- 0.8.20 (src/fixed/DelegatecallInjectionFixed.sol#2)\n",
+        "markdown": "Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- [0.8.20](src/fixed/DelegatecallInjectionFixed.sol#L2)\n",
+        "first_markdown_element": "src/fixed/DelegatecallInjectionFixed.sol#L2",
+        "id": "6dc9a77b853fcb7b62fea9ee55d7eae298fbdd07c6742d479bc8f5c8ae3d3043",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity"
+      }
+    ]
+  }
+}

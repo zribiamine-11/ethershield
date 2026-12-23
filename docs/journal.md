@@ -43,3 +43,24 @@
 - Used `-vvvv` to observe ownership takeover and unauthorized withdrawal of 5 ETH.
 - Ran Slither on AccessControl.sol: 4 findings detected (arbitrary-send-eth, missing-zero-check, solc-version, naming-convention).
 - Next: audit AccessControlFixed.sol and generate audit reports.
+## 2026-12-23 — Nermin
+- Analyzed DelegatecallInjection.sol and identified arbitrary delegatecall as the main vulnerability.
+- Created AttackerDelegatecall.sol and demonstrated storage manipulation (owner takeover and value overwrite to 1337).
+- Ran Slither on the vulnerable contract: 6 findings detected.
+- Created DelegatecallInjectionFixed.sol: removed delegatecall and added owner-only functions with zero-address validation.
+- Updated DelegatecallInjection.t.sol with 5 tests covering the exploit and security protections.
+- Ran forge build successfully and all 5 tests passed.
+- Ran Slither before/after: controlled-delegatecall finding disappeared; only solc-version warning remains in the fixed contract.
+- Generated Slither audit reports in TXT and JSON formats.
+- Next: move to the next vulnerability module.
+
+## 2026-12-23 — Nermin
+- Analyzed Dos.sol and identified a Denial of Service vulnerability in refundAll().
+- Created AttackerDos.sol to demonstrate how a malicious participant can block all refunds.
+- Created Dos.t.sol and confirmed that one malicious participant causes the entire refund transaction to revert.
+- Ran Slither on the vulnerable contract: 5 findings detected.
+- Created DosFixed.sol using the Pull Payment pattern, allowing each participant to withdraw independently.
+- Updated AttackerDos.sol and Dos.t.sol to test the fixed contract.
+- Ran forge build successfully and all 3 Foundry tests passed.
+- Ran Slither on DosFixed.sol: calls-loop, reentrancy-eth and cache-array-length findings disappeared; only low-level-calls and solc-version remain.
+- Next: finalize audit reports and commit the DoS module to GitHub.

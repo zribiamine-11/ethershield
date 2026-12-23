@@ -1,0 +1,14 @@
+
+Detector: solc-version
+Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (src/fixed/DelegatecallInjectionFixed.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+src/fixed/DelegatecallInjectionFixed.sol analyzed (1 contracts with 102 detectors), 1 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kali/ethershield)
+'forge config --json' running
+'forge build --build-info --deny never src/fixed/DelegatecallInjectionFixed.sol' running (wd: /home/kali/ethershield)

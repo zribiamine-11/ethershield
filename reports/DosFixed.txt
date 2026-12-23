@@ -1,0 +1,19 @@
+
+Detector: solc-version
+Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (src/fixed/DosFixed.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in RefundFixed.withdraw() (src/fixed/DosFixed.sol#22-36):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/fixed/DosFixed.sol#34)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/fixed/DosFixed.sol analyzed (1 contracts with 102 detectors), 2 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kali/ethershield)
+'forge config --json' running
+'forge build --build-info --deny never src/fixed/DosFixed.sol' running (wd: /home/kali/ethershield)

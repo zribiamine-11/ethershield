@@ -1,0 +1,612 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "execute",
+            "source_mapping": {
+              "start": 390,
+              "length": 172,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                15,
+                16,
+                17,
+                18
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "DelegatecallInjection",
+                "source_mapping": {
+                  "start": 57,
+                  "length": 507,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "execute(address,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(success,None) = target.delegatecall(data)",
+            "source_mapping": {
+              "start": 463,
+              "length": 43,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                16
+              ],
+              "starting_column": 9,
+              "ending_column": 52
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "execute",
+                "source_mapping": {
+                  "start": 390,
+                  "length": 172,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "DelegatecallInjection",
+                    "source_mapping": {
+                      "start": 57,
+                      "length": 507,
+                      "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                      "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                      "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "execute(address,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "DelegatecallInjection.execute(address,bytes) (src/vulnerable/DelegatecallInjection.sol#15-18) uses delegatecall to a input-controlled function id\n\t- (success,None) = target.delegatecall(data) (src/vulnerable/DelegatecallInjection.sol#16)\n",
+        "markdown": "[DelegatecallInjection.execute(address,bytes)](src/vulnerable/DelegatecallInjection.sol#L15-L18) uses delegatecall to a input-controlled function id\n\t- [(success,None) = target.delegatecall(data)](src/vulnerable/DelegatecallInjection.sol#L16)\n",
+        "first_markdown_element": "src/vulnerable/DelegatecallInjection.sol#L15-L18",
+        "id": "6dd0d8f6476bd03f5ce536505f30fff65d63d34a26a11b0ef380592318859bfc",
+        "check": "controlled-delegatecall",
+        "impact": "High",
+        "confidence": "Medium",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#controlled-delegatecall"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "target",
+            "source_mapping": {
+              "start": 407,
+              "length": 14,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                15
+              ],
+              "starting_column": 22,
+              "ending_column": 36
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "execute",
+                "source_mapping": {
+                  "start": 390,
+                  "length": 172,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "DelegatecallInjection",
+                    "source_mapping": {
+                      "start": 57,
+                      "length": 507,
+                      "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                      "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                      "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "execute(address,bytes)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "(success,None) = target.delegatecall(data)",
+            "source_mapping": {
+              "start": 463,
+              "length": 43,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                16
+              ],
+              "starting_column": 9,
+              "ending_column": 52
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "execute",
+                "source_mapping": {
+                  "start": 390,
+                  "length": 172,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "DelegatecallInjection",
+                    "source_mapping": {
+                      "start": 57,
+                      "length": 507,
+                      "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                      "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                      "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "execute(address,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "DelegatecallInjection.execute(address,bytes).target (src/vulnerable/DelegatecallInjection.sol#15) lacks a zero-check on :\n\t\t- (success,None) = target.delegatecall(data) (src/vulnerable/DelegatecallInjection.sol#16)\n",
+        "markdown": "[DelegatecallInjection.execute(address,bytes).target](src/vulnerable/DelegatecallInjection.sol#L15) lacks a zero-check on :\n\t\t- [(success,None) = target.delegatecall(data)](src/vulnerable/DelegatecallInjection.sol#L16)\n",
+        "first_markdown_element": "src/vulnerable/DelegatecallInjection.sol#L15",
+        "id": "83d4b8b340ae3d130300271fbb13a2abc05adc5b885989f0e06584b2b273ed2e",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+      },
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "0.8.20",
+            "source_mapping": {
+              "start": 32,
+              "length": 23,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                2
+              ],
+              "starting_column": 1,
+              "ending_column": 24
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "0.8",
+                ".20"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- 0.8.20 (src/vulnerable/DelegatecallInjection.sol#2)\n",
+        "markdown": "Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- [0.8.20](src/vulnerable/DelegatecallInjection.sol#L2)\n",
+        "first_markdown_element": "src/vulnerable/DelegatecallInjection.sol#L2",
+        "id": "1739c73a1857b9ccde176d1e02e04d00bdb3d88d33c5b74ebdad05cc151453c1",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "execute",
+            "source_mapping": {
+              "start": 390,
+              "length": 172,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                15,
+                16,
+                17,
+                18
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "DelegatecallInjection",
+                "source_mapping": {
+                  "start": 57,
+                  "length": 507,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "execute(address,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(success,None) = target.delegatecall(data)",
+            "source_mapping": {
+              "start": 463,
+              "length": 43,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                16
+              ],
+              "starting_column": 9,
+              "ending_column": 52
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "execute",
+                "source_mapping": {
+                  "start": 390,
+                  "length": 172,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "DelegatecallInjection",
+                    "source_mapping": {
+                      "start": 57,
+                      "length": 507,
+                      "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                      "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                      "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "execute(address,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in DelegatecallInjection.execute(address,bytes) (src/vulnerable/DelegatecallInjection.sol#15-18):\n\t- (success,None) = target.delegatecall(data) (src/vulnerable/DelegatecallInjection.sol#16)\n",
+        "markdown": "Low level call in [DelegatecallInjection.execute(address,bytes)](src/vulnerable/DelegatecallInjection.sol#L15-L18):\n\t- [(success,None) = target.delegatecall(data)](src/vulnerable/DelegatecallInjection.sol#L16)\n",
+        "first_markdown_element": "src/vulnerable/DelegatecallInjection.sol#L15-L18",
+        "id": "359ca3e4f0f4589af53c296a08840d24aacc7e56f4ea0c63f335f06bf0d30663",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "value",
+            "source_mapping": {
+              "start": 120,
+              "length": 20,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                6
+              ],
+              "starting_column": 5,
+              "ending_column": 25
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "DelegatecallInjection",
+                "source_mapping": {
+                  "start": 57,
+                  "length": 507,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              }
+            }
+          }
+        ],
+        "description": "DelegatecallInjection.value (src/vulnerable/DelegatecallInjection.sol#6) should be constant \n",
+        "markdown": "[DelegatecallInjection.value](src/vulnerable/DelegatecallInjection.sol#L6) should be constant \n",
+        "first_markdown_element": "src/vulnerable/DelegatecallInjection.sol#L6",
+        "id": "781615d2e8c584a45c03804fde892806b150458f09433d4a2066f5cb003ae5c3",
+        "check": "constable-states",
+        "impact": "Optimization",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "owner",
+            "source_mapping": {
+              "start": 94,
+              "length": 20,
+              "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+              "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+              "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+              "is_dependency": false,
+              "lines": [
+                5
+              ],
+              "starting_column": 5,
+              "ending_column": 25
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "DelegatecallInjection",
+                "source_mapping": {
+                  "start": 57,
+                  "length": 507,
+                  "filename_relative": "src/vulnerable/DelegatecallInjection.sol",
+                  "filename_absolute": "/home/kali/ethershield/src/vulnerable/DelegatecallInjection.sol",
+                  "filename_short": "src/vulnerable/DelegatecallInjection.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              }
+            }
+          }
+        ],
+        "description": "DelegatecallInjection.owner (src/vulnerable/DelegatecallInjection.sol#5) should be immutable \n",
+        "markdown": "[DelegatecallInjection.owner](src/vulnerable/DelegatecallInjection.sol#L5) should be immutable \n",
+        "first_markdown_element": "src/vulnerable/DelegatecallInjection.sol#L5",
+        "id": "0712622d2f04477721a102f6735eac778f9fae93c6967f32be9e4985e76de626",
+        "check": "immutable-states",
+        "impact": "Optimization",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+      }
+    ]
+  }
+}
