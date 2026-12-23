@@ -1,0 +1,37 @@
+
+Detector: controlled-delegatecall
+DelegatecallInjection.execute(address,bytes) (src/vulnerable/DelegatecallInjection.sol#15-18) uses delegatecall to a input-controlled function id
+	- (success,None) = target.delegatecall(data) (src/vulnerable/DelegatecallInjection.sol#16)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#controlled-delegatecall
+
+Detector: missing-zero-check
+DelegatecallInjection.execute(address,bytes).target (src/vulnerable/DelegatecallInjection.sol#15) lacks a zero-check on :
+		- (success,None) = target.delegatecall(data) (src/vulnerable/DelegatecallInjection.sol#16)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: solc-version
+Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (src/vulnerable/DelegatecallInjection.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in DelegatecallInjection.execute(address,bytes) (src/vulnerable/DelegatecallInjection.sol#15-18):
+	- (success,None) = target.delegatecall(data) (src/vulnerable/DelegatecallInjection.sol#16)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: constable-states
+DelegatecallInjection.value (src/vulnerable/DelegatecallInjection.sol#6) should be constant 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+
+Detector: immutable-states
+DelegatecallInjection.owner (src/vulnerable/DelegatecallInjection.sol#5) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+src/vulnerable/DelegatecallInjection.sol analyzed (1 contracts with 102 detectors), 6 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kali/ethershield)
+'forge config --json' running
+'forge build --build-info --deny never src/vulnerable/DelegatecallInjection.sol' running (wd: /home/kali/ethershield)

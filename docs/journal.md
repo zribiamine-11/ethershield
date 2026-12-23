@@ -43,3 +43,13 @@
 - Used `-vvvv` to observe ownership takeover and unauthorized withdrawal of 5 ETH.
 - Ran Slither on AccessControl.sol: 4 findings detected (arbitrary-send-eth, missing-zero-check, solc-version, naming-convention).
 - Next: audit AccessControlFixed.sol and generate audit reports.
+## 2026-12-23 — Nermin
+- Analyzed DelegatecallInjection.sol and identified arbitrary delegatecall as the main vulnerability.
+- Created AttackerDelegatecall.sol and demonstrated storage manipulation (owner takeover and value overwrite to 1337).
+- Ran Slither on the vulnerable contract: 6 findings detected.
+- Created DelegatecallInjectionFixed.sol: removed delegatecall and added owner-only functions with zero-address validation.
+- Updated DelegatecallInjection.t.sol with 5 tests covering the exploit and security protections.
+- Ran forge build successfully and all 5 tests passed.
+- Ran Slither before/after: controlled-delegatecall finding disappeared; only solc-version warning remains in the fixed contract.
+- Generated Slither audit reports in TXT and JSON formats.
+- Next: move to the next vulnerability module.
